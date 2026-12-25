@@ -645,14 +645,6 @@
     <ClCompile Include="C\ZstdDec.c">
       <CompileAs>CompileAsC</CompileAs>
     </ClCompile>
-    <MASM Include="Asm\x86\7zCrcOpt.asm" />
-    <MASM Include="Asm\x86\AesOpt.asm" />
-    <MASM Include="Asm\x86\LzFindOpt.asm" />
-    <MASM Include="Asm\x86\LzmaDecOpt.asm" />
-    <MASM Include="Asm\x86\Sha1Opt.asm" />
-    <MASM Include="Asm\x86\Sha256Opt.asm" />
-    <MASM Include="Asm\x86\Sort.asm" />
-    <MASM Include="Asm\x86\XzCrc64Opt.asm" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CPP\7zip\UI\Explorer\StdAfx.h" />
