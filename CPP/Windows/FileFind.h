@@ -3,13 +3,6 @@
 #ifndef ZIP7_INC_WINDOWS_FILE_FIND_H
 #define ZIP7_INC_WINDOWS_FILE_FIND_H
 
-#ifndef _WIN32
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <dirent.h>
-#endif
-
-#include "../Common/MyLinux.h"
 #include "../Common/MyString.h"
 #include "../Common/MyWindows.h"
 
@@ -48,7 +41,7 @@ namespace NAttributes
 
   inline UInt32 Get_PosixMode_From_WinAttrib(DWORD attrib)
   {
-    UInt32 v = IsDir(attrib) ? MY_LIN_S_IFDIR : MY_LIN_S_IFREG;
+    UInt32 v = IsDir(attrib) ? 0040000 : 0100000; // S_IFDIR : S_IFREG
     /* 21.06: as WSL we allow write permissions (0222) for directories even for (FILE_ATTRIBUTE_READONLY).
     So extracting at Linux will be allowed to write files inside (0777) directories. */
     v |= ((IsReadOnly(attrib) && !IsDir(attrib)) ? 0555 : 0777);

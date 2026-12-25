@@ -1,0 +1,8 @@
+{
+  "name": "wtl",
+  "version-string": "10.0",
+  "port-version": 0,
+  "description": "Windows Template Library (WTL) header-only UI classes for Win32",
+  "homepage": "https://sourceforge.net/projects/wtl/",
+  "license": "MS-PL"
+}

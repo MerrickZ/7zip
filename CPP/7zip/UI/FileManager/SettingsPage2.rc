@@ -27,6 +27,9 @@ BEGIN
       "4", m + 30, spin_y, spin_x_size)
   LTEXT "GB", IDT_SETTINGS_MEM_GB, m + 30 + spin_x_size + 8, spin_y + 2, xc - m - 30 - spin_x_size - 8, 8
 
+  LTEXT "Backdrop (Windows 10 blur / Windows 11 Mica, Acrylic, Tabbed):", IDT_SETTINGS_BACKDROP, m, 184, xc, 8
+  COMBOBOX IDC_SETTINGS_BACKDROP, m, 196, 140, 76, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
   // LTEXT     "Memory usage for Compressing:", IDT_COMPRESS_MEMORY, m, 140, xc, 8
   // COMBOBOX  IDC_SETTINGS_MEM, m , 152, g1xs, yc - 152, MY_COMBO
   // LTEXT     "/ RAM", IDT_SETTINGS_MEM_RAM, m + g1xs + m, 154, xc - g1xs - m, MY_TEXT_NOPREFIX

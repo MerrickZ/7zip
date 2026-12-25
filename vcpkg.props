@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    vcpkg integration for the 7zFM project.
+
+    The project uses a manifest (vcpkg.json) and the local overlay port
+    third_party/vcpkg-ports/wtl (backed by third_party/WTL). Set VCPKG_ROOT
+    or pass /p:VcpkgRoot=... to point at a vcpkg installation to enable the
+    full Visual Studio vcpkg MSBuild integration.
+
+    Automatic manifest installation is disabled by default so that the
+    project still builds offline from the bundled third_party/WTL headers.
+    Install dependencies explicitly with vcpkg install (see README.md), or
+    build with /p:VcpkgManifestInstall=true after setting VCPKG_ROOT.
+  -->
+  <PropertyGroup>
+    <VcpkgRoot Condition="'$(VcpkgRoot)' == '' and '$(VCPKG_ROOT)' != ''">$(VCPKG_ROOT)</VcpkgRoot>
+    <VcpkgUseStatic>true</VcpkgUseStatic>
+    <VcpkgUseMD>false</VcpkgUseMD>
+    <VcpkgTriplet Condition="'$(VcpkgTriplet)' == ''">x64-windows-static</VcpkgTriplet>
+    <VcpkgManifestInstall Condition="'$(VcpkgManifestInstall)' == ''">false</VcpkgManifestInstall>
+    <VcpkgAutoBootstrap>false</VcpkgAutoBootstrap>
+    <VcpkgAdditionalInstallOptions>--overlay-ports="$(MSBuildProjectDirectory)\third_party\vcpkg-ports"</VcpkgAdditionalInstallOptions>
+  </PropertyGroup>
+  <Import Project="$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.props"
+          Condition="'$(VcpkgRoot)' != '' and exists('$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.props')" />
+  <PropertyGroup>
+    <!-- Manifest mode consumes headers/libs from vcpkg_installed/<triplet> when present. -->
+    <VcpkgInstalledDir Condition="'$(VcpkgInstalledDir)' == ''">$(MSBuildProjectDirectory)\vcpkg_installed\</VcpkgInstalledDir>
+  </PropertyGroup>
+</Project>

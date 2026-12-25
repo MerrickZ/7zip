@@ -20,6 +20,7 @@
 
 #include "HelpUtils.h"
 #include "LangUtils.h"
+#include "Backdrop.h"
 #include "RegistryUtils.h"
 #include "SettingsPage.h"
 #include "SettingsPageRes.h"
@@ -45,6 +46,7 @@ static const UInt32 kLangIDs[] =
 #define kSettingsTopic "FM/options.htm#settings"
 
 extern bool IsLargePageSupported();
+extern HWND g_HWND;
 
 /*
 static void AddMemSize(UString &res, UInt64 size, bool needRound = false)
@@ -117,6 +119,7 @@ bool CSettingsPage::OnInit()
   _wasChanged = false;
   _largePages_wasChanged = false;
   _memx_wasChanged = false;
+  _backdrop_wasChanged = false;
   /*
   _wasChanged_MemLimit = false;
   _memLimitStrings.Clear();
@@ -139,6 +142,14 @@ bool CSettingsPage::OnInit()
   // CheckButton(IDX_SETTINGS_UNDERLINE, st.Underline);
 
   CheckButton(IDX_SETTINGS_SHOW_SYSTEM_MENU, st.ShowSystemMenu);
+
+  _backdropCombo.Attach(GetItem(IDC_SETTINGS_BACKDROP));
+  _backdropCombo.ResetContent();
+  _backdropCombo.AddString(L"None");
+  _backdropCombo.AddString(L"Mica");
+  _backdropCombo.AddString(L"Acrylic");
+  _backdropCombo.AddString(L"Tabbed");
+  _backdropCombo.SetCurSel((int)Backdrop_GetMode());
   
   if (IsLargePageSupported())
     CheckButton(IDX_SETTINGS_LARGE_PAGES, ReadLockMemoryEnable());
@@ -301,6 +312,16 @@ LONG CSettingsPage::OnApply()
   }
   #endif
 
+  if (_backdrop_wasChanged)
+  {
+    const int sel = _backdropCombo.GetCurSel();
+    if (sel >= (int)EBackdropMode::None && sel <= (int)EBackdropMode::Tabbed)
+      Backdrop_SetMode((EBackdropMode)sel);
+    if (g_HWND)
+      Backdrop_ApplyToWindow(g_HWND);
+    _backdrop_wasChanged = false;
+  }
+
   if (_memx_wasChanged)
   {
     UInt32 val = (UInt32)(Int32)-1;
@@ -395,6 +416,11 @@ bool CSettingsPage::OnCommand(unsigned code, unsigned itemID, LPARAM param)
     if (code == EN_CHANGE && itemID == IDE_SETTINGS_MEM_SPIN_EDIT)
     {
       _memx_wasChanged = true;
+      Changed();
+    }
+    if (code == CBN_SELCHANGE && itemID == IDC_SETTINGS_BACKDROP)
+    {
+      _backdrop_wasChanged = true;
       Changed();
     }
     /*

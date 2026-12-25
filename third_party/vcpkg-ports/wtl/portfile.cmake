@@ -1,0 +1,5 @@
+file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/../../WTL/Include/"
+     DESTINATION "${CURRENT_PACKAGES_DIR}/include")
+file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/../../WTL/README.md"
+     DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}"
+     RENAME copyright)

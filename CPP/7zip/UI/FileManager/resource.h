@@ -107,6 +107,12 @@
 #define IDM_VIEW_TIME            761
 #define IDM_VIEW_TIME_UTC        799
 
+#define IDM_VIEW_BACKDROP        770
+#define IDM_BACKDROP_NONE        771
+#define IDM_BACKDROP_MICA        772
+#define IDM_BACKDROP_ACRYLIC     773
+#define IDM_BACKDROP_TABBED      774
+
 #define IDM_ADD_TO_FAVORITES     800
 #define IDS_BOOKMARK             801
 

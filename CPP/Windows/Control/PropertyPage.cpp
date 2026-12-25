@@ -8,6 +8,8 @@
 
 #include "PropertyPage.h"
 
+#include "../../7zip/UI/FileManager/Backdrop.h"
+
 extern HINSTANCE g_hInstance;
 #ifndef _UNICODE
 extern bool g_IsNT;
@@ -70,6 +72,13 @@ PROPSHEETHEADER fields depend from
 #endif
 #define my_compatib_PROPSHEETPAGEW PROPSHEETPAGEW
 #endif
+
+static int CALLBACK MyPropSheetCallback(HWND hwnd, UINT message, LPARAM /* lParam */)
+{
+  if (message == PSCB_INITIALIZED)
+    Backdrop_ApplyToDialog(hwnd);
+  return 0;
+}
 
 INT_PTR MyPropertySheet(const CObjectVector<CPageInfo> &pagesInfo, HWND hwndParent, const UString &title)
 {
@@ -134,7 +143,7 @@ INT_PTR MyPropertySheet(const CObjectVector<CPageInfo> &pagesInfo, HWND hwndPare
   {
     PROPSHEETHEADERA sheet;
     sheet.dwSize = sizeof(sheet);
-    sheet.dwFlags = PSH_PROPSHEETPAGE;
+    sheet.dwFlags = PSH_PROPSHEETPAGE | PSH_USECALLBACK;
     sheet.hwndParent = hwndParent;
     sheet.hInstance = g_hInstance;
     AString titleA (GetSystemString(title));
@@ -142,7 +151,7 @@ INT_PTR MyPropertySheet(const CObjectVector<CPageInfo> &pagesInfo, HWND hwndPare
     sheet.nPages = pagesA.Size();
     sheet.nStartPage = 0;
     sheet.ppsp = (LPCPROPSHEETPAGEA)(const void *)pagesA.ConstData();
-    sheet.pfnCallback = NULL;
+    sheet.pfnCallback = MyPropSheetCallback;
     return ::PropertySheetA(&sheet);
   }
   else
@@ -150,14 +159,14 @@ INT_PTR MyPropertySheet(const CObjectVector<CPageInfo> &pagesInfo, HWND hwndPare
   {
     PROPSHEETHEADERW sheet;
     sheet.dwSize = sizeof(sheet);
-    sheet.dwFlags = PSH_PROPSHEETPAGE;
+    sheet.dwFlags = PSH_PROPSHEETPAGE | PSH_USECALLBACK;
     sheet.hwndParent = hwndParent;
     sheet.hInstance = g_hInstance;
     sheet.pszCaption = title;
     sheet.nPages = pagesW.Size();
     sheet.nStartPage = 0;
     sheet.ppsp = (LPCPROPSHEETPAGEW)(const void *)pagesW.ConstData();
-    sheet.pfnCallback = NULL;
+    sheet.pfnCallback = MyPropSheetCallback;
     return ::PropertySheetW(&sheet);
   }
 }

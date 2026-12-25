@@ -1,0 +1,9 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "7zip-fm",
+  "version-string": "26.06",
+  "description": "7-Zip File Manager - VS2022 WTL Win32 x64 static application",
+  "dependencies": [
+    "wtl"
+  ]
+}

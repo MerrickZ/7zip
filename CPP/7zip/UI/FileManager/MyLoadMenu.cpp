@@ -13,6 +13,7 @@
 
 #include "AboutDialog.h"
 #include "App.h"
+#include "Backdrop.h"
 #include "BrowseDialog2.h"
 #include "HelpUtils.h"
 #include "LangUtils.h"
@@ -434,6 +435,8 @@ void OnMenuActivating(HWND /* hWnd */, HMENU hMenu, int position)
     menu.CheckItemByID(IDM_VIEW_TOOLBARS_LARGE_BUTTONS, g_App.LargeButtons);
     menu.CheckItemByID(IDM_VIEW_TOOLBARS_SHOW_BUTTONS_TEXT, g_App.ShowButtonsLables);
     menu.CheckItemByID(IDM_VIEW_AUTO_REFRESH, g_App.Get_AutoRefresh_Mode());
+    menu.CheckRadioItem(IDM_BACKDROP_NONE, IDM_BACKDROP_TABBED,
+        IDM_BACKDROP_NONE + (unsigned)Backdrop_GetMode(), MF_BYCOMMAND);
     // menu.CheckItemByID(IDM_VIEW_SHOW_STREAMS, g_App.Get_ShowNtfsStrems_Mode());
     // menu.CheckItemByID(IDM_VIEW_SHOW_DELETED, g_App.ShowDeletedFiles);
 
@@ -909,6 +912,17 @@ bool OnMenuCommand(HWND hWnd, unsigned id)
     case IDM_VIEW_TIME_UTC:
       g_Timestamp_Show_UTC = !g_Timestamp_Show_UTC;
       g_App.RedrawListItems_InPanels();
+      break;
+
+    case IDM_BACKDROP_NONE:
+    case IDM_BACKDROP_MICA:
+    case IDM_BACKDROP_ACRYLIC:
+    case IDM_BACKDROP_TABBED:
+      if (id >= IDM_BACKDROP_NONE && id <= IDM_BACKDROP_TABBED)
+      {
+        Backdrop_SetMode((EBackdropMode)(id - IDM_BACKDROP_NONE));
+        Backdrop_ApplyToWindow(hWnd);
+      }
       break;
 
     // Tools

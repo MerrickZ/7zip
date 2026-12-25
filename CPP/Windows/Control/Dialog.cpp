@@ -10,6 +10,8 @@
 
 #include "Dialog.h"
 
+#include "../../7zip/UI/FileManager/Backdrop.h"
+
 extern HINSTANCE g_hInstance;
 #ifndef _UNICODE
 extern bool g_IsNT;
@@ -35,6 +37,20 @@ DialogProcedure(HWND dialogHWND, UINT message, WPARAM wParam, LPARAM lParam)
     return FALSE;
   if (message == WM_INITDIALOG)
     dialog->Attach(dialogHWND);
+  else if (message == WM_SYSCOLORCHANGE ||
+           message == WM_SETTINGCHANGE)
+  {
+    Backdrop_OnSettingChange(lParam);
+    ::PostMessageW(dialogHWND, Z7_WM_BACKDROP_REFRESH, 0, 0);
+  }
+  else if (message == WM_THEMECHANGED ||
+           message == WM_DWMCOMPOSITIONCHANGED)
+    ::PostMessageW(dialogHWND, Z7_WM_BACKDROP_REFRESH, 0, 0);
+  else if (message == Z7_WM_BACKDROP_REFRESH)
+  {
+    Backdrop_RefreshDialog(dialogHWND);
+    return TRUE;
+  }
 
   /* MSDN: The dialog box procedure should return
        TRUE  - if it processed the message
@@ -51,7 +67,12 @@ bool CDialog::OnMessage(UINT message, WPARAM wParam, LPARAM lParam)
 {
   switch (message)
   {
-    case WM_INITDIALOG: return OnInit();
+    case WM_INITDIALOG:
+    {
+      const bool res = OnInit();
+      Backdrop_ApplyToDialog((HWND)*this);
+      return res;
+    }
     case WM_COMMAND: return OnCommand(HIWORD(wParam), LOWORD(wParam), lParam);
     case WM_NOTIFY: return OnNotify((UINT)wParam, (LPNMHDR) lParam);
     case WM_TIMER: return OnTimer(wParam, lParam);

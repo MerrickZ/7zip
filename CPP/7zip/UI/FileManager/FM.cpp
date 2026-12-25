@@ -33,6 +33,7 @@
 #include "resource.h"
 
 #include "App.h"
+#include "Backdrop.h"
 #include "FormatUtils.h"
 #include "LangUtils.h"
 #include "MyLoadMenu.h"
@@ -424,6 +425,10 @@ static BOOL InitInstance(int nCmdShow)
   else
   #endif
     wnd.Show(nCmdShow);
+
+// Apply after the top-level window has been shown, so DWM attributes target
+// the final frame and do not interfere with window creation.
+  Backdrop_ApplyToWindow((HWND)wnd);
 
   return TRUE;
 }
@@ -930,6 +935,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     case WM_CREATE:
     {
       g_HWND = hWnd;
+      Backdrop_OnWindowCreate(hWnd);
       /*
       INITCOMMONCONTROLSEX icex;
       icex.dwSize = sizeof(INITCOMMONCONTROLSEX);
@@ -1143,6 +1149,19 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     case WM_SETTINGCHANGE:
       break;
     */
+    case WM_SYSCOLORCHANGE:
+    case WM_SETTINGCHANGE:
+      Backdrop_OnSettingChange(lParam);
+      ::PostMessageW(hWnd, Z7_WM_BACKDROP_REFRESH, 0, 0);
+      break;
+    case WM_DWMCOMPOSITIONCHANGED:
+    case WM_THEMECHANGED:
+      ::PostMessageW(hWnd, Z7_WM_BACKDROP_REFRESH, 0, 0);
+      break;
+
+    case Z7_WM_BACKDROP_REFRESH:
+      Backdrop_RefreshTheme(hWnd);
+      return 0;
     
     case WM_NOTIFY:
     {

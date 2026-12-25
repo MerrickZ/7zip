@@ -1,0 +1,11 @@
+# Visual Studio / build output
+.vs/
+bin/
+obj/
+vcpkg_installed/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.ipch
+*.log
