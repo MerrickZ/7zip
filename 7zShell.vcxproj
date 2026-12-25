@@ -92,7 +92,7 @@
       <FixedBaseAddress>false</FixedBaseAddress>
       <StackReserveSize>8388608</StackReserveSize>
       <DelayLoadDLLs>mpr.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
-      <AdditionalDependencies>shell32.lib;ole32.lib;oleaut32.lib;user32.lib;advapi32.lib;gdi32.lib;comctl32.lib;rpcrt4.lib;uuid.lib;mpr.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>shell32.lib;ole32.lib;oleaut32.lib;user32.lib;advapi32.lib;gdi32.lib;comctl32.lib;rpcrt4.lib;uuid.lib;mpr.lib;uxtheme.lib;dwmapi.lib;htmlhelp.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <ResourceCompile>
       <PreprocessorDefinitions>Z7_LANG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -129,7 +129,7 @@
       <FixedBaseAddress>false</FixedBaseAddress>
       <StackReserveSize>8388608</StackReserveSize>
       <DelayLoadDLLs>mpr.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
-      <AdditionalDependencies>shell32.lib;ole32.lib;oleaut32.lib;user32.lib;advapi32.lib;gdi32.lib;comctl32.lib;rpcrt4.lib;uuid.lib;mpr.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>shell32.lib;ole32.lib;oleaut32.lib;user32.lib;advapi32.lib;gdi32.lib;comctl32.lib;rpcrt4.lib;uuid.lib;mpr.lib;uxtheme.lib;dwmapi.lib;htmlhelp.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <ResourceCompile>
       <PreprocessorDefinitions>Z7_LANG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
