@@ -92,7 +92,7 @@
       <FixedBaseAddress>false</FixedBaseAddress>
       <StackReserveSize>8388608</StackReserveSize>
       <DelayLoadDLLs>mpr.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
-      <AdditionalDependencies>shell32.lib;ole32.lib;oleaut32.lib;user32.lib;advapi32.lib;gdi32.lib;comctl32.lib;rpcrt4.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>shell32.lib;ole32.lib;oleaut32.lib;user32.lib;advapi32.lib;gdi32.lib;comctl32.lib;rpcrt4.lib;uuid.lib;mpr.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <ResourceCompile>
       <PreprocessorDefinitions>Z7_LANG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -129,7 +129,7 @@
       <FixedBaseAddress>false</FixedBaseAddress>
       <StackReserveSize>8388608</StackReserveSize>
       <DelayLoadDLLs>mpr.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
-      <AdditionalDependencies>shell32.lib;ole32.lib;oleaut32.lib;user32.lib;advapi32.lib;gdi32.lib;comctl32.lib;rpcrt4.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>shell32.lib;ole32.lib;oleaut32.lib;user32.lib;advapi32.lib;gdi32.lib;comctl32.lib;rpcrt4.lib;uuid.lib;mpr.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <ResourceCompile>
       <PreprocessorDefinitions>Z7_LANG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -140,105 +140,11 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="CPP\7zip\UI\Explorer\DllExportsExplorer.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Explorer\ContextMenu.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Explorer\RegistryContextMenu.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Explorer\MyMessages.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Explorer\StdAfx.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\ArchiveCommandLine.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\ArchiveExtractCallback.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\ArchiveName.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\ArchiveOpenCallback.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\Bench.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\CompressCall2.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\DefaultName.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\EnumDirItems.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\Extract.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\ExtractingFilePath.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\HashCalc.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\LoadCodecs.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\OpenArchive.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\PropIDUtils.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\SetProperties.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\SortUtils.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\TempFiles.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\Update.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\UpdateAction.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\UpdateCallback.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\UpdatePair.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\UpdateProduce.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\WorkDir.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\ZipRegistry.cpp" />
-    <ClCompile Include="CPP\7zip\UI\FileManager\FormatUtils.cpp" />
-    <ClCompile Include="CPP\7zip\UI\FileManager\LangUtils.cpp" />
-    <ClCompile Include="CPP\7zip\UI\FileManager\PropertyName.cpp" />
-    <ClCompile Include="CPP\Common\C_FileIO.cpp" />
-    <ClCompile Include="CPP\Common\CksumReg.cpp" />
-    <ClCompile Include="CPP\Common\CommandLineParser.cpp" />
-    <ClCompile Include="CPP\Common\CRC.cpp" />
-    <ClCompile Include="CPP\Common\CrcReg.cpp" />
-    <ClCompile Include="CPP\Common\DynLimBuf.cpp" />
-    <ClCompile Include="CPP\Common\IntToString.cpp" />
-    <ClCompile Include="CPP\Common\Lang.cpp" />
-    <ClCompile Include="CPP\Common\ListFileUtils.cpp" />
-    <ClCompile Include="CPP\Common\LzFindPrepare.cpp" />
-    <ClCompile Include="CPP\Common\Md5Reg.cpp" />
-    <ClCompile Include="CPP\Common\MyMap.cpp" />
-    <ClCompile Include="CPP\Common\MyString.cpp" />
-    <ClCompile Include="CPP\Common\MyVector.cpp" />
-    <ClCompile Include="CPP\Common\MyWindows.cpp" />
-    <ClCompile Include="CPP\Common\MyXml.cpp" />
-    <ClCompile Include="CPP\Common\NewHandler.cpp" />
-    <ClCompile Include="CPP\Common\Random.cpp" />
-    <ClCompile Include="CPP\Common\Sha1Prepare.cpp" />
-    <ClCompile Include="CPP\Common\Sha1Reg.cpp" />
-    <ClCompile Include="CPP\Common\Sha256Prepare.cpp" />
-    <ClCompile Include="CPP\Common\Sha256Reg.cpp" />
-    <ClCompile Include="CPP\Common\Sha3Reg.cpp" />
-    <ClCompile Include="CPP\Common\Sha512Prepare.cpp" />
-    <ClCompile Include="CPP\Common\Sha512Reg.cpp" />
-    <ClCompile Include="CPP\Common\StdInStream.cpp" />
-    <ClCompile Include="CPP\Common\StdOutStream.cpp" />
-    <ClCompile Include="CPP\Common\StringConvert.cpp" />
-    <ClCompile Include="CPP\Common\StringToInt.cpp" />
-    <ClCompile Include="CPP\Common\TextConfig.cpp" />
-    <ClCompile Include="CPP\Common\UTFConvert.cpp" />
-    <ClCompile Include="CPP\Common\Wildcard.cpp" />
-    <ClCompile Include="CPP\Common\Xxh64Reg.cpp" />
-    <ClCompile Include="CPP\Common\XzCrc64Init.cpp" />
-    <ClCompile Include="CPP\Common\XzCrc64Reg.cpp" />
-    <ClCompile Include="CPP\Windows\Clipboard.cpp" />
-    <ClCompile Include="CPP\Windows\COM.cpp" />
-    <ClCompile Include="CPP\Windows\CommonDialog.cpp" />
-    <ClCompile Include="CPP\Windows\Console.cpp" />
-    <ClCompile Include="CPP\Windows\DLL.cpp" />
-    <ClCompile Include="CPP\Windows\ErrorMsg.cpp" />
-    <ClCompile Include="CPP\Windows\FileDir.cpp" />
-    <ClCompile Include="CPP\Windows\FileFind.cpp" />
-    <ClCompile Include="CPP\Windows\FileIO.cpp" />
-    <ClCompile Include="CPP\Windows\FileLink.cpp" />
-    <ClCompile Include="CPP\Windows\FileMapping.cpp" />
-    <ClCompile Include="CPP\Windows\FileName.cpp" />
-    <ClCompile Include="CPP\Windows\FileSystem.cpp" />
-    <ClCompile Include="CPP\Windows\MemoryGlobal.cpp" />
-    <ClCompile Include="CPP\Windows\MemoryLock.cpp" />
-    <ClCompile Include="CPP\Windows\Menu.cpp" />
-    <ClCompile Include="CPP\Windows\NationalTime.cpp" />
-    <ClCompile Include="CPP\Windows\Net.cpp" />
-    <ClCompile Include="CPP\Windows\ProcessMessages.cpp" />
-    <ClCompile Include="CPP\Windows\ProcessUtils.cpp" />
-    <ClCompile Include="CPP\Windows\PropVariant.cpp" />
-    <ClCompile Include="CPP\Windows\PropVariantConv.cpp" />
-    <ClCompile Include="CPP\Windows\PropVariantUtils.cpp" />
-    <ClCompile Include="CPP\Windows\Registry.cpp" />
-    <ClCompile Include="CPP\Windows\ResourceString.cpp" />
-    <ClCompile Include="CPP\Windows\SecurityUtils.cpp" />
-    <ClCompile Include="CPP\Windows\Shell.cpp" />
-    <ClCompile Include="CPP\Windows\Synchronization.cpp" />
-    <ClCompile Include="CPP\Windows\System.cpp" />
-    <ClCompile Include="CPP\Windows\SystemInfo.cpp" />
-    <ClCompile Include="CPP\Windows\TimeUtils.cpp" />
-    <ClCompile Include="CPP\Windows\Window.cpp" />
+    <ClCompile Include="CPP\**\*.cpp" />
+    <ClCompile Include="C\**\*.c">
+      <CompileAs>CompileAsC</CompileAs>
+    </ClCompile>
+    <MASM Include="Asm\**\*.asm" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CPP\7zip\UI\Explorer\StdAfx.h" />
