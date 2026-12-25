@@ -1,33 +1,31 @@
-// Backdrop.cpp - Windows 11 Mica / Acrylic backdrop support (Win32 + WTL)
+// Backdrop.cpp - Windows 11 Mica / Acrylic backdrop support (Win32)
+// No ATL/WTL dependency: call dwmapi.dll directly, so the build does not fail
+// on machines that lack the Visual C++ ATL component (missing atlbase.h).
 
 #include "StdAfx.h"
 
-#define _WTL_NO_CSTRING
-#pragma warning(push)
-#pragma warning(disable: 4995) // WTL declares legacy DwmEnableComposition wrapper
-#include <atlbase.h>
-#include <atlapp.h>
-#include <atldwm.h>
-#pragma warning(pop)
 #include <uxtheme.h>
+#include <dwmapi.h>
 
 #include "Backdrop.h"
 
-// WTL's CDwmWindow derives from CDwm, whose constructor requires an
-// initialized ATL module. This small base provides the DWM feature check
-// without pulling in the ATL module lock, while CDwmImpl from atldwm.h
-// still supplies the native DWM operations.
-class CBackdropDwmBase : public ATL::CWindow
+// Minimal HWND holder exposing the DWM calls we need, without ATL/WTL.
+class CBackdropDwm
 {
+  HWND _hwnd;
 public:
-  CBackdropDwmBase(HWND hWnd = NULL) : ATL::CWindow(hWnd) {}
-  bool IsDwmSupported() { return true; }
-};
+  explicit CBackdropDwm(HWND hWnd = NULL) : _hwnd(hWnd) {}
+  void Attach(HWND hWnd) { _hwnd = hWnd; }
+  HWND GetHwnd() const { return _hwnd; }
 
-class CBackdropDwm : public WTL::CDwmImpl<CBackdropDwm, CBackdropDwmBase>
-{
-public:
-  CBackdropDwm(HWND hWnd = NULL) { Attach(hWnd); }
+  LONG DwmSetWindowAttribute(DWORD dwAttribute, LPCVOID pvAttribute, DWORD cbAttribute) const
+  {
+    return ::DwmSetWindowAttribute(_hwnd, dwAttribute, pvAttribute, cbAttribute);
+  }
+  LONG DwmExtendFrameIntoClientArea(const MARGINS *pMarInset) const
+  {
+    return ::DwmExtendFrameIntoClientArea(_hwnd, pMarInset);
+  }
 };
 
 #ifndef DWMWA_USE_IMMERSIVE_DARK_MODE
