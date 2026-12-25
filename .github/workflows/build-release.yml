@@ -73,7 +73,7 @@ jobs:
           Copy-Item -Path $exe -Destination $publishDir
 
           # 7-zip.dll (shell extension, 右键菜单扩展)
-          $dll = Join-Path $env:GITHUB_WORKSPACE "bin\x64\Release\7-zip.dll"
+          $dll = Join-Path $env:GITHUB_WORKSPACE "bin\x64\Release\shell\7-zip.dll"
           if (!(Test-Path $dll)) { throw "7-zip.dll not found at $dll" }
           Copy-Item -Path $dll -Destination $publishDir
 

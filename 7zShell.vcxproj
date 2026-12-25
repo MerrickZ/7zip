@@ -51,15 +51,15 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>$(ProjectDir)bin\x64\$(Configuration)\</OutDir>
-    <IntDir>$(ProjectDir)obj\x64\$(Configuration)\</IntDir>
+    <OutDir>$(ProjectDir)bin\x64\$(Configuration)\shell\</OutDir>
+    <IntDir>$(ProjectDir)obj\x64\$(Configuration)\shell\</IntDir>
     <TargetName>7-zip</TargetName>
     <LinkIncremental>false</LinkIncremental>
     <ModuleDefinitionFile>CPP\7zip\UI\Explorer\Explorer.def</ModuleDefinitionFile>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>$(ProjectDir)bin\x64\$(Configuration)\</OutDir>
-    <IntDir>$(ProjectDir)obj\x64\$(Configuration)\</IntDir>
+    <OutDir>$(ProjectDir)bin\x64\$(Configuration)\shell\</OutDir>
+    <IntDir>$(ProjectDir)obj\x64\$(Configuration)\shell\</IntDir>
     <TargetName>7-zip</TargetName>
     <LinkIncremental>false</LinkIncremental>
     <ModuleDefinitionFile>CPP\7zip\UI\Explorer\Explorer.def</ModuleDefinitionFile>
