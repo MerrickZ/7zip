@@ -30,16 +30,17 @@ jobs:
 
       - name: Download official i18n language files from GitHub
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           $outLangDir = Join-Path $env:GITHUB_WORKSPACE "bin\x64\Release\Lang"
           New-Item -ItemType Directory -Path $outLangDir -Force | Out-Null
 
-          # 从 ip7z/7zip 官方仓库的 CPP/lang 目录获取语言文件列表
-          $apiUrl = "https://api.github.com/repos/ip7z/7zip/contents/CPP/lang"
-          $headers = @{ "Accept" = "application/vnd.github.v3+json"; "User-Agent" = "GitHub-Action" }
+          # 从 ip7z/7zip 官方仓库的 CPP/lang 目录获取语言文件列表（使用已认证的 gh CLI）
           try {
-            $response = Invoke-RestMethod -Uri $apiUrl -Headers $headers -ErrorAction Stop
-            $langFiles = $response | Where-Object { $_.type -eq "file" -and $_.name -match "\.txt$" } | Select-Object -ExpandProperty name
+            $langFiles = gh api repos/ip7z/7zip/contents/CPP/lang --jq '.[] | select(.type=="file" and (.name|test("\\.txt$"))) | .name' 2>&1
+            if ($LASTEXITCODE -ne 0) { throw $langFiles }
+            $langFiles = ($langFiles -split "`n") | Where-Object { $_ -ne "" }
             Write-Host "Found $($langFiles.Count) language file(s) upstream."
 
             foreach ($file in $langFiles) {
@@ -70,6 +71,11 @@ jobs:
           $exe = Join-Path $env:GITHUB_WORKSPACE "bin\x64\Release\7zFM.exe"
           if (!(Test-Path $exe)) { throw "7zFM.exe not found at $exe" }
           Copy-Item -Path $exe -Destination $publishDir
+
+          # 7-zip.dll (shell extension, 右键菜单扩展)
+          $dll = Join-Path $env:GITHUB_WORKSPACE "bin\x64\Release\7-zip.dll"
+          if (!(Test-Path $dll)) { throw "7-zip.dll not found at $dll" }
+          Copy-Item -Path $dll -Destination $publishDir
 
           # Lang 语言资源目录
           $srcLangDir = Join-Path $env:GITHUB_WORKSPACE "bin\x64\Release\Lang"
