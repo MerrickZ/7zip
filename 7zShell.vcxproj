@@ -150,7 +150,6 @@
     <ClCompile Include="CPP\7zip\UI\Common\ArchiveName.cpp" />
     <ClCompile Include="CPP\7zip\UI\Common\ArchiveOpenCallback.cpp" />
     <ClCompile Include="CPP\7zip\UI\Common\Bench.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Common\CompressCall.cpp" />
     <ClCompile Include="CPP\7zip\UI\Common\CompressCall2.cpp" />
     <ClCompile Include="CPP\7zip\UI\Common\DefaultName.cpp" />
     <ClCompile Include="CPP\7zip\UI\Common\EnumDirItems.cpp" />
