@@ -57,12 +57,14 @@
     <IntDir>$(ProjectDir)obj\x64\$(Configuration)\</IntDir>
     <TargetName>7zFM</TargetName>
     <LinkIncremental>false</LinkIncremental>
+    <PostBuildEvent>cmd /c if exist "$(ProjectDir)Lang\*.txt" xcopy /Y /I "$(ProjectDir)Lang\*.txt" "$(OutDir)Lang\"</PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>$(ProjectDir)bin\x64\$(Configuration)\</OutDir>
     <IntDir>$(ProjectDir)obj\x64\$(Configuration)\</IntDir>
     <TargetName>7zFM</TargetName>
     <LinkIncremental>false</LinkIncremental>
+    <PostBuildEvent>cmd /c if exist "$(ProjectDir)Lang\*.txt" xcopy /Y /I "$(ProjectDir)Lang\*.txt" "$(OutDir)Lang\"</PostBuildEvent>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -662,6 +664,10 @@
     <MASM Include="Asm\x86\Sha256Opt.asm" />
     <MASM Include="Asm\x86\Sort.asm" />
     <MASM Include="Asm\x86\XzCrc64Opt.asm" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 多语言资源文件（i18n）：Lang 目录下的 .txt 语言文件，构建后由 PostBuildEvent 复制到输出目录的 Lang\ 子目录 -->
+    <Content Include="Lang\*.txt" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="CPP\7zip\Bundles\Fm\resource.rc" />
