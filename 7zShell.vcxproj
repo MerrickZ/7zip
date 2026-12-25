@@ -140,23 +140,18 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="CPP\7zip\UI\Explorer\StdAfx.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Explorer\DllExportsExplorer.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Explorer\ContextMenu.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Explorer\RegistryContextMenu.cpp" />
-    <ClCompile Include="CPP\7zip\UI\Explorer\MyMessages.cpp" />
     <ClCompile Include="CPP\**\*.cpp">
       <Exclude>CPP\**\StdAfx.cpp</Exclude>
-      <Exclude>CPP\Util\**\*.cpp</Exclude>
-      <Exclude>CPP\7zip\UI\Client7z\**\*.cpp</Exclude>
-      <Exclude>CPP\7zip\UI\Console\**\*.cpp</Exclude>
-      <Exclude>CPP\7zip\UI\Far\**\*.cpp</Exclude>
-      <Exclude>CPP\7zip\UI\GUI\**\*.cpp</Exclude>
-      <Exclude>CPP\7zip\Bundles\**\*.cpp</Exclude>
+      <Exclude>CPP\Util\**</Exclude>
+      <Exclude>CPP\7zip\UI\Client7z\**</Exclude>
+      <Exclude>CPP\7zip\UI\Console\**</Exclude>
+      <Exclude>CPP\7zip\UI\Far\**</Exclude>
+      <Exclude>CPP\7zip\UI\GUI\**</Exclude>
+      <Exclude>CPP\7zip\Bundles\**</Exclude>
     </ClCompile>
     <ClCompile Include="C\**\*.c">
       <CompileAs>CompileAsC</CompileAs>
-      <Exclude>C\Util\**\*.c</Exclude>
+      <Exclude>C\Util\**</Exclude>
     </ClCompile>
     <MASM Include="Asm\**\*.asm" />
   </ItemGroup>
